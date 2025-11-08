@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Document to Flowchart Diagram</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.3.0/raphael.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.17.1/flowchart.min.js"></script>
+    <script>
+        // Ensure flowchart is available globally
+        window.addEventListener('load', function() {
+            if (typeof flowchart === 'undefined' && typeof window.flowchart !== 'undefined') {
+                window.flowchart = window.flowchart;
+            }
+            console.log('Flowchart library loaded:', typeof flowchart !== 'undefined');
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Document to Flowchart Diagram</h1>
+            <p>Upload your PRD or design document and convert it to a flowchart diagram</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <h2>Upload Document</h2>
+                <div class="file-upload-area" id="fileUploadArea">
+                    <input type="file" id="fileInput" accept=".pdf,.doc,.docx" hidden>
+                    <div class="upload-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Drag and drop your document here or click to browse</p>
+                        <p class="file-types">Supports PDF and DOC/DOCX files</p>
+                    </div>
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <span id="fileName"></span>
+                        <button class="remove-file" id="removeFile">×</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prompt-section">
+                <h2>Prompt Configuration</h2>
+                <div class="default-prompt-toggle">
+                    <label>
+                        <input type="checkbox" id="useDefaultPrompt">
+                        Use Default Prompt
+                    </label>
+                    <button class="show-default-btn" id="showDefaultBtn">Show Default Prompt</button>
+                </div>
+                <div class="default-prompt-display" id="defaultPromptDisplay" style="display: none;">
+                    <h3>Default Prompt:</h3>
+                    <p id="defaultPromptText"></p>
+                </div>
+                <textarea 
+                    id="customPrompt" 
+                    placeholder="Enter your custom prompt here..."
+                    rows="5"
+                ></textarea>
+            </div>
+
+            <div class="action-section">
+                <button id="processBtn" class="primary-btn" disabled>Process Document</button>
+                <div class="loading" id="loading" style="display: none;">
+                    <span class="spinner"></span>
+                    <span>Processing document...</span>
+                </div>
+            </div>
+
+            <div class="diagram-section" id="diagramSection" style="display: none;">
+                <div class="diagram-header">
+                    <h2>Generated Diagram</h2>
+                    <button id="downloadBtn" class="secondary-btn">Download as Image</button>
+                </div>
+                <div class="diagram-container" id="diagramContainer"></div>
+            </div>
+
+            <div class="sessions-section">
+                <div class="sessions-header">
+                    <h2>Session History</h2>
+                    <button id="refreshSessionsBtn" class="secondary-btn">Refresh</button>
+                </div>
+                <div class="sessions-list" id="sessionsList">
+                    <p class="empty-state">No sessions yet. Upload a document to create your first session.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="file-processor.js"></script>
+    <script src="api-client.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+

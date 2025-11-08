@@ -1,0 +1,33 @@
+{
+  "name": "doc-to-charts",
+  "version": "1.0.0",
+  "description": "Convert documents to flowchart diagrams",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8080 -c-1",
+    "dev": "npx http-server -p 8080 -c-1",
+    "server": "node server.js",
+    "dev:full": "concurrently \"npm run server\" \"npm run dev\""
+  },
+  "keywords": [
+    "flowchart",
+    "diagrams",
+    "document-converter"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "flowchart.js": "^1.17.1",
+    "mammoth": "^1.6.0",
+    "node-fetch": "^2.7.0",
+    "pdfjs-dist": "^3.11.174",
+    "sql.js": "^1.10.3"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "http-server": "^14.1.1"
+  }
+}
+
